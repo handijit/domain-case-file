@@ -51,7 +51,7 @@ is finally closed: won with a link to the record it became, or lost with a reaso
 - Node.js 24 or later (`node:sqlite`), or Electron's utility process, for the `/sqlite` entry.
 - The peers `@handijitcom/data` ^2.1, `@handijitcom/workflow` ^1.1, `@handijitcom/access` ^1.1,
   `@handijitcom/date` ^1.0 and `@handijitcom/tr` ^1.1.
-- `@handijitcom/domain-reminder` ^1.2 and `@handijitcom/domain-attachment` ^1.1 are optional
+- `@handijitcom/domain-reminder` ^1.2 or ^2 and `@handijitcom/domain-attachment` ^1.1 are optional
   peers: their types describe the tasks and attachments ports; without a port the service runs
   and refuses only what needs it (`tasksUnavailable`, `attachmentsUnavailable`).
 

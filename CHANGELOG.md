@@ -6,6 +6,13 @@ All notable changes to this package are documented here. The format follows
 
 ## [Unreleased]
 
+## [1.0.1] - 2026-12-19
+
+### Changed
+
+- Works with `@handijitcom/domain-reminder` 2 (peer `^1.2.0 || ^2.0.0`): 2.0 removed the outbound
+  message path and the delayed triggers (D43), nothing this package uses.
+
 ## [1.0.0] - 2026-12-14
 
 First release under the `@handijitcom` scope: previously `@handijit/domain-case-file` 0.1.1,
