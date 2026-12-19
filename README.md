@@ -30,7 +30,7 @@ is finally closed: won with a link to the record it became, or lost with a reaso
   through workflow's service. No foreign key leaves the module's tables: a party, a task, an
   attachment and a linked record are polymorphic references.
 - **Refusals in ORTAK §10's codes** with the refusal in `details.reason`. No encrypted field
-  (D32).
+  (ORTAK §9).
 
 ## Table of contents
 
@@ -241,17 +241,17 @@ with provenance, tag and release.
 
 ## Migrating from @handijit/domain-case-file
 
-| 0.1.1                                                                                                                                                                                                 | 1.0.0                                                                                                     |
-| ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
-| `@handijit/*` peers                                                                                                                                                                                   | `@handijitcom/*`; tasks and attachments are optional peers                                                |
-| Error codes `INVALID_INPUT`, `TYPE_NOT_FOUND`, `UNKNOWN_STAGE`, `TYPE_IN_USE`, `REASON_REQUIRED`, `ALREADY_CONVERTED`, `NOT_CONVERTIBLE`, `TASKS_UNAVAILABLE`, `ATTACHMENTS_UNAVAILABLE`, `FORBIDDEN` | ORTAK §10 codes with `details.reason` (see [Errors](#errors))                                             |
-| `CASEFILE_TEXTS`, `withCaseFileTexts`, `fill`; texts keyed by code                                                                                                                                    | `CASE_FILE_TEXTS`, `mergeCaseFileTexts`, `fillText`; `errors` keyed by reason                             |
-| `CASEFILE_*` names, permission `casefile.reopen`                                                                                                                                                      | `CASE_FILE_*`, permission `casefile.file.reopen`                                                          |
-| Two schema steps                                                                                                                                                                                      | One step, `CASE_FILE_MODULE`                                                                              |
-| `kayda çevir` for lawsuits, applications, scholarships and objections: `convertLabel`, `convertTarget`, `convertStage`, `files.conversionDraft`                                                       | Removed (engine document Ek A); `files.convert` links the record and enters the asked or first done stage |
-| The sequential stage lock (`sequential`), a stage's default owner and due days, `files.assignStage`, the board's and timeline's stage owner and due day                                               | Removed (Ek A: staged files)                                                                              |
-| A parent file (`parentId`)                                                                                                                                                                            | Removed                                                                                                   |
-| `/testing` (memory ports)                                                                                                                                                                             | Removed: the tests use the real reminder and attachment stores                                            |
+| 0.1.1                                                                                                                                                                                                 | 1.0.0                                                                                                          |
+| ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| `@handijit/*` peers                                                                                                                                                                                   | `@handijitcom/*`; tasks and attachments are optional peers                                                     |
+| Error codes `INVALID_INPUT`, `TYPE_NOT_FOUND`, `UNKNOWN_STAGE`, `TYPE_IN_USE`, `REASON_REQUIRED`, `ALREADY_CONVERTED`, `NOT_CONVERTIBLE`, `TASKS_UNAVAILABLE`, `ATTACHMENTS_UNAVAILABLE`, `FORBIDDEN` | ORTAK §10 codes with `details.reason` (see [Errors](#errors))                                                  |
+| `CASEFILE_TEXTS`, `withCaseFileTexts`, `fill`; texts keyed by code                                                                                                                                    | `CASE_FILE_TEXTS`, `mergeCaseFileTexts`, `fillText`; `errors` keyed by reason                                  |
+| `CASEFILE_*` names, permission `casefile.reopen`                                                                                                                                                      | `CASE_FILE_*`, permission `casefile.file.reopen`                                                               |
+| Two schema steps                                                                                                                                                                                      | One step, `CASE_FILE_MODULE`                                                                                   |
+| `kayda çevir` for lawsuits, applications, scholarships and objections: `convertLabel`, `convertTarget`, `convertStage`, `files.conversionDraft`                                                       | Removed (not in the engines' scope); `files.convert` links the record and enters the asked or first done stage |
+| The sequential stage lock (`sequential`), a stage's default owner and due days, `files.assignStage`, the board's and timeline's stage owner and due day                                               | Removed (staged files are not in the engines' scope)                                                           |
+| A parent file (`parentId`)                                                                                                                                                                            | Removed                                                                                                        |
+| `/testing` (memory ports)                                                                                                                                                                             | Removed: the tests use the real reminder and attachment stores                                                 |
 
 ## License
 
