@@ -70,10 +70,13 @@ describe("moveSubject", () => {
       party: w.party,
       exempt: {
         ...Object.fromEntries(
-          ["item", "manual", "task"].map((table) => [
-            `reminder_${table}.target_id`,
-            "domain-reminder's followups.moveSubject",
-          ])
+          [
+            "reminder_item.target_id",
+            "reminder_manual.target_id",
+            "reminder_task.target_id",
+            "reminder_followup.subject_id",
+            "reminder_followup.anchor_id",
+          ].map((column) => [column, "domain-reminder's followups.moveSubject"])
         ),
         "workflow_transition.subject_id":
           "the record a flow runs on, a case file here",
