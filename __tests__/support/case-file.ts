@@ -29,7 +29,11 @@ import {
 } from "../../lib/index";
 import type { RecordRef } from "../../lib/index";
 import { createCaseFileService, migrateCaseFileSchema } from "../../lib/sqlite";
-import type { CaseFileEngine, CaseFileServiceOptions } from "../../lib/sqlite";
+import type {
+  CaseFileEngine,
+  CaseFileServiceOptions,
+  SubjectMover,
+} from "../../lib/sqlite";
 
 /** 12 November 2026, 10:00 in Istanbul. */
 const NOW = Date.parse("2026-11-12T07:00:00.000Z");
@@ -55,10 +59,10 @@ const MISSING = "0193a3c4-7e21-7a3b-9c4d-000000000000";
 type World = {
   db: DatabaseSync;
   data: DataContext;
-  cases: CaseFileEngine;
+  cases: CaseFileEngine & SubjectMover;
   workflow: WorkflowEngine;
   tasks: SyncReminderStore;
-  attachments: AttachmentStore;
+  attachments: AttachmentStore & SubjectMover;
   /** Moves the clock on. */
   advance: (ms: number) => void;
   /** Attaches a document of `category` to a record; answers its id. */

@@ -12,4 +12,5 @@ export {
 export type { MigrateCaseFileOptions } from "./sqlite/schema";
 export { createCaseFileService } from "./sqlite/service";
 export type { CaseFileEngine, CaseFileServiceOptions } from "./sqlite/service";
+export type { SubjectMove, SubjectMover } from "./sqlite/subject-move";
 export { CASE_FILE_TABLES } from "./sqlite/tables";

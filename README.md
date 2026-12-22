@@ -41,6 +41,7 @@ is finally closed: won with a link to the record it became, or lost with a reaso
 - [API reference](#api-reference)
 - [Semantics](#semantics)
 - [Errors](#errors)
+- [Merged cards](#merged-cards)
 - [Contributing](#contributing)
 - [Releasing](#releasing)
 - [Migrating from @handijit/domain-case-file](#migrating-from-handijitdomain-case-file)
@@ -227,6 +228,25 @@ The service's methods:
 
 The flow's own refusals (a revisit day missing, the reopen permission) come as
 `@handijitcom/workflow`'s `WorkflowError`; a stale `version` as data's `VERSION_CONFLICT`.
+
+## Merged cards
+
+When two cards become one, `moveSubject(type, fromId, toId, reason?)` moves the files' parties and
+the records they were converted to. Call it from domain-party's hooks, inside the merge's
+transaction; a merge refused later takes everything back.
+
+```ts
+const party = createPartyStore(data, {
+  onContactMerge: (from, to) => {
+    cases.moveSubject("party.contact", from, to);
+  },
+  onAccountMerge: (from, to) => {
+    cases.moveSubject("party.account", from, to);
+  },
+});
+```
+
+It answers `{ moved, merged }`; each moved row is journaled and keeps its version.
 
 ## Contributing
 

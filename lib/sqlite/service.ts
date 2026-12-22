@@ -55,6 +55,8 @@ import type {
 import { readInput } from "./inputs";
 import { partyOf, textOrNull, toFileType, toStageDefinition } from "./rows";
 import { CASE_FILE_TABLES } from "./tables";
+import { createSubjectMover } from "./subject-move";
+import type { SubjectMover } from "./subject-move";
 
 /** Options of `createCaseFileService`. */
 type CaseFileServiceOptions = {
@@ -110,7 +112,7 @@ type TypeInfo = { row: Row; type: FileType };
 const createCaseFileService = (
   context: DataContext,
   options: CaseFileServiceOptions
-): CaseFileEngine => {
+): CaseFileEngine & SubjectMover => {
   if (typeof options !== "object" || options === null)
     throw new TypeError("casefile: the service needs its options");
   const flow = options.workflow as unknown;
@@ -1287,6 +1289,7 @@ const createCaseFileService = (
 
   const own = serviceFor(options.actor ?? context.actor);
   return {
+    ...createSubjectMover(context),
     ...own,
     subject,
     as: (actorId) => serviceFor(() => actorId),
