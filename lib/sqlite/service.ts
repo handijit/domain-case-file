@@ -341,10 +341,11 @@ const createCaseFileService = (
     }
     if (stage.requiredAttachments.length > 0) {
       const port = options.attachments ?? refuse("attachmentsUnavailable");
+      // A document written down before its file is there does not let the file in.
       const held = new Set(
         port
           .listDocuments({ entity: entityOf(file.id) })
-          .filter((doc) => doc.deletedAt === null)
+          .filter((doc) => doc.deletedAt === null && doc.current !== null)
           .map((doc) => doc.category)
       );
       for (const category of stage.requiredAttachments)

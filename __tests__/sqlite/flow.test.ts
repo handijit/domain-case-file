@@ -121,6 +121,15 @@ describe("moving a file", () => {
     expect(
       blockersOf(() => cases.files.move(file.id, "quoted")).map((b) => b.key)
     ).toEqual(["quote"]);
+    // Nor does one written down before its file is there.
+    w.attachments.createDocument({
+      entity: asFile(file.id),
+      category: "quote",
+      title: "Teklif",
+    });
+    expect(
+      blockersOf(() => cases.files.move(file.id, "quoted")).map((b) => b.key)
+    ).toEqual(["quote"]);
     w.attach(asFile(file.id), "quote");
     expect(cases.files.move(file.id, "quoted").version).toBe(
       withParty.version + 1

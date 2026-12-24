@@ -6,6 +6,13 @@ All notable changes to this package are documented here. The format follows
 
 ## [Unreleased]
 
+## [1.1.1] - 2026-12-24
+
+### Changed
+
+- Works with `@handijitcom/domain-attachment` 2 (peer `^1.1.0 || ^2.0.0`). Its documents may be written down
+  before their file is there: such a one does not meet a stage's `requiredAttachments`.
+
 ## [1.1.0] - 2026-12-22
 
 ### Added

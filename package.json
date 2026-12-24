@@ -1,6 +1,6 @@
 {
   "name": "@handijitcom/domain-case-file",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Case files of Han Dijit desktop programs: file types whose stages are a @handijitcom/workflow stage set, a stage board with waiting days and colour thresholds, an owner, planned and actual days per file and per stage, stage entry conditions (fields, attachment categories), stage tasks as @handijitcom/domain-reminder tasks, attachments through @handijitcom/domain-attachment, and a file's close with a link to the record it became.",
   "author": "Ahmet ilhan <ahmetilhan.dev@gmail.com>",
   "license": "MIT",
@@ -94,7 +94,7 @@
     "@handijitcom/access": "^1.1.0",
     "@handijitcom/data": "^2.1.0",
     "@handijitcom/date": "^1.0.0",
-    "@handijitcom/domain-attachment": "^1.1.0",
+    "@handijitcom/domain-attachment": "^1.1.0 || ^2.0.0",
     "@handijitcom/domain-reminder": "^1.2.0 || ^2.0.0",
     "@handijitcom/tr": "^1.1.0",
     "@handijitcom/workflow": "^1.1.0"
@@ -115,7 +115,7 @@
     "@handijitcom/data": "^2.1.0",
     "@handijitcom/date": "^1.0.0",
     "@handijitcom/decimal": "^1.1.0",
-    "@handijitcom/domain-attachment": "^1.4.0",
+    "@handijitcom/domain-attachment": "^2.0.0",
     "@handijitcom/domain-party": "^1.7.0",
     "@handijitcom/domain-reminder": "^2.2.0",
     "@handijitcom/tr": "^1.1.0",

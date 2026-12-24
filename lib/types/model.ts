@@ -57,7 +57,7 @@ type StageInput = {
   alertDays?: number | null;
   /** The file's fields (or the host's) that must be filled before it enters the stage. */
   requiredFields?: readonly string[];
-  /** The attachment categories the file must hold before it enters the stage. */
+  /** The attachment categories the file must hold, with their files, before it enters the stage. */
   requiredAttachments?: readonly string[];
   /** The tasks made when a file enters the stage. */
   tasks?: readonly StageTaskTemplateInput[];
